@@ -86,15 +86,11 @@ shader_parameter/brightness = 2.0
 shader = ExtResource("4_3dryh")
 shader_parameter/blur_amount = 1.5
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8m3t6"]
-
 [sub_resource type="BitMap" id="BitMap_bu0y5"]
 data = {
 "data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////DwCA////////////////////BwCA////////////////////BwDA////////////////////AwDg////////////////////AQDg////////////////////AQDw////////////////////AAD4//////////////////9/AAD4//////////////////9/AAD8//////////////////8/AAD8//////////////////8/AAD+//////////////////8fAAD///////////////////8PAAD///////////////////8PAID///////////////////8HAMD///////////////////8DAMD///////////////////8DAOD///////////////////8BAOD///////////////////8BAPD///////////////////8AAPj//////////////////38AAPj//////////////////38AAPz//////////////////z8AAP7//////////////////x8AAP7//////////////////x8AAP///////////////////w8AAP///////////////////w8AgP///////////////////wcAwP///////////////////wMAwP///////////////////wMA4P///////////////////wEA8P///////////////////wAA8P///////////////////wAA+P//////////////////fwAA+P//////////////////fwAA/P//////////////////PwAA/v//////////////////HwAA/v//////////////////HwAA////////////////////DwCA////////////////////BwCA////////////////////BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="),
 "size": Vector2i(143, 45)
 }
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ese38"]
 
 [sub_resource type="BitMap" id="BitMap_6a4tp"]
 data = {
@@ -515,7 +511,7 @@ offset_left = 405.0
 offset_top = 261.0
 offset_right = 576.0
 offset_bottom = 306.0
-texture_normal = SubResource("CompressedTexture2D_8m3t6")
+texture_normal = ExtResource("18_fkdbe")
 texture_pressed = ExtResource("26_lmoi6")
 texture_hover = ExtResource("22_ese38")
 texture_click_mask = SubResource("BitMap_bu0y5")
@@ -547,7 +543,7 @@ offset_left = 423.0
 offset_top = 310.0
 offset_right = 594.0
 offset_bottom = 355.0
-texture_normal = SubResource("CompressedTexture2D_ese38")
+texture_normal = ExtResource("19_cwurv")
 texture_pressed = ExtResource("26_lmoi6")
 texture_hover = ExtResource("24_oeip8")
 texture_click_mask = ExtResource("28_bwj6o")

@@ -73,7 +73,7 @@ var redraw_used = false
 var double_down_active = false
 var safe_used = false
 var dungeon_generated = false
-var archive_open = false
+var archive_open = true
 
 var ultra_card_mode = false
 var ultra_cards_remaining = 5
@@ -429,9 +429,11 @@ func spawn_playing_card(x, y):
 		
 		last_player_card = card_instance
 		
+		update_card_archive()
+		
 func update_hand_positions():
-	var start_x = 100.0
-	var start_y = 175.0
+	var start_x = 132.0
+	var start_y = 168.0
 
 	var min_spacing = 20.0
 	var max_spacing = 65.0
@@ -1088,29 +1090,15 @@ func return_to_overworld():
 	game_mode = 1
 	_switch_game_mode(1)
 
-#TEST Open Archived Cards Window
-func _input(event):
-	if event is InputEventKey:
-		if event.pressed and !event.echo and event.keycode == KEY_F2:
-			toggle_card_archive()
-			get_viewport().set_input_as_handled()
-			
-func toggle_card_archive():
-	archive_open = !archive_open
-
-	if archive_open:
-		update_card_archive()
-
-
 func update_card_archive():
 	#Remove old cards
 	for child in card_archive.get_children():
 		child.queue_free()
 
-	var cards_per_row = 8
-	var start_x = 220
-	var start_y = 120
-	var spacing_x = 40
+	var cards_per_row = 99
+	var start_x = 85
+	var start_y = 230
+	var spacing_x = 14
 	var spacing_y = 55
 
 	for i in range(archived_cards.size()):
@@ -1122,7 +1110,7 @@ func update_card_archive():
 		card_instance.mutation = card_data["mutation"]
 
 		card_instance.game_manager = self
-		card_instance.is_inventory_card = true
+		card_instance.is_archive_card = true
 
 		var row = int(i / cards_per_row)
 		var col = i % cards_per_row

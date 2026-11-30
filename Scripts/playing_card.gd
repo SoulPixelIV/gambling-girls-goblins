@@ -49,8 +49,8 @@ func _ready() -> void:
 		scale.y = 0.225
 		
 	if is_archive_card:
-		scale.x = 0.225
-		scale.y = 0.225
+		scale.x = 0.15
+		scale.y = 0.15
 		
 	#Create Card Border if selectable Card
 	if is_inventory_card:
@@ -246,7 +246,7 @@ func _process(delta: float) -> void:
 					scale.x = 0.5
 					scale.y = 0.5
 					
-	if is_inventory_card or is_archive_card:
+	if is_inventory_card:
 		if hovered:
 			scale.x = 0.3
 			scale.y = 0.3
