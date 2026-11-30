@@ -73,7 +73,7 @@ var redraw_used = false
 var double_down_active = false
 var safe_used = false
 var dungeon_generated = false
-var archive_open = true
+var archive_open = false
 
 var ultra_card_mode = false
 var ultra_cards_remaining = 5
@@ -1091,6 +1091,11 @@ func return_to_overworld():
 	_switch_game_mode(1)
 
 func update_card_archive():
+	#Hide Cards if deactive
+	if !archive_open:
+		card_archive.hide()
+		return
+	
 	#Remove old cards
 	for child in card_archive.get_children():
 		child.queue_free()
@@ -1335,6 +1340,15 @@ func _on_safe_button_pressed() -> void:
 			
 			#Add Boring Stat
 			Global.player_boring_stat += 5
+
+func _on_archive_toggle_pressed() -> void:
+	archive_open = !archive_open
+	
+	if archive_open:
+		card_archive.show()
+		update_card_archive()
+	else:
+		card_archive.hide()
 
 func show_stat_numbers(moodAmount: int, affectionAmount: int) -> void:
 	if moodAmount > 0:

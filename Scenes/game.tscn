@@ -67,6 +67,7 @@
 [ext_resource type="Shader" uid="uid://vpnnwhniu2hn" path="res://Shader/smokeTest.gdshader" id="45_vs120"]
 [ext_resource type="Texture2D" uid="uid://b7cvktsqwqygy" path="res://Textures/UI/ui_bonus.png" id="55_x6jpx"]
 [ext_resource type="Texture2D" uid="uid://b1clsidl6ysii" path="res://Textures/UI/ui_star.png" id="59_csv17"]
+[ext_resource type="Texture2D" uid="uid://bc8dl1gkgij57" path="res://Textures/UI/ui_archive_icon.png" id="67_6i05k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_45ngr"]
 shader = ExtResource("45_vs120")
@@ -798,18 +799,18 @@ horizontal_alignment = 1
 
 [node name="Value_Star" type="TextureRect" parent="User_Interface" unique_id=1602444580]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 111.0
-offset_right = 97.0
-offset_bottom = 188.0
+offset_left = 14.0
+offset_top = 104.0
+offset_right = 91.0
+offset_bottom = 181.0
 texture = ExtResource("59_csv17")
 
 [node name="Player_Score" type="Label" parent="User_Interface" unique_id=1130129243]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 132.0
-offset_right = 73.0
-offset_bottom = 171.0
+offset_left = 35.0
+offset_top = 125.0
+offset_right = 67.0
+offset_bottom = 164.0
 theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "21"
@@ -1010,6 +1011,14 @@ texture_normal = ExtResource("23_vm72l")
 position = Vector2(389, 308)
 texture = ExtResource("55_x6jpx")
 
+[node name="Archive_Toggle" type="TextureButton" parent="User_Interface" unique_id=322177529]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 187.0
+offset_right = 91.0
+offset_bottom = 211.0
+texture_normal = ExtResource("67_6i05k")
+
 [node name="Hand" type="Control" parent="." unique_id=248982143]
 layout_mode = 3
 anchors_preset = 0
@@ -1033,7 +1042,7 @@ script = ExtResource("13_rfjv2")
 
 [node name="Inventory" type="Node" parent="." unique_id=1994386201]
 
-[node name="Card_Archive" type="Node" parent="." unique_id=490902695]
+[node name="Card_Archive" type="Node2D" parent="." unique_id=1473611384]
 
 [connection signal="pressed" from="User_Interface/Tripple1_Button_Parent/Tripple_Button1" to="Game_Manager" method="_on_tripple_button_1_pressed"]
 [connection signal="pressed" from="User_Interface/Tripple2_Button_Parent/Tripple_Button2" to="Game_Manager" method="_on_tripple_button_2_pressed"]
@@ -1047,3 +1056,4 @@ script = ExtResource("13_rfjv2")
 [connection signal="pressed" from="User_Interface/Hit_Button/HIT_Button" to="Game_Manager" method="_on_hit_button_pressed"]
 [connection signal="pressed" from="User_Interface/Stand_Button/STAND_Button" to="Game_Manager" method="_on_stand_button_pressed"]
 [connection signal="pressed" from="User_Interface/Safe_Button/SAFE_Button" to="Game_Manager" method="_on_safe_button_pressed"]
+[connection signal="pressed" from="User_Interface/Archive_Toggle" to="Game_Manager" method="_on_archive_toggle_pressed"]
