@@ -49,7 +49,7 @@ var hit_input_locked = false #Block Hit Button if True
 var game_mode = 1 #0 = Combat | 1 = Overworld
 var health = 42
 var max_health = 42
-var bust_limit = 99
+var bust_limit = 21
 var pot_mood = -1 #Betted Mood Points
 var pot_affection = -1 #Betted Affection Points
 var mood_level = 1
@@ -73,7 +73,7 @@ var redraw_used = false
 var double_down_active = false
 var safe_used = false
 var dungeon_generated = false
-var archive_open = false
+var archive_open = true
 
 var ultra_card_mode = false
 var ultra_cards_remaining = 5
@@ -759,18 +759,18 @@ func _on_card_played_enemy(value, card_id):
 	turn_state = 1
 
 func setup_result_screen():
-	#player_score_text.add_theme_color_override("font_color", Color(1, 1, 1))
-	#enemy_score_text.add_theme_color_override("font_color", Color(1, 1, 1))
 	player_score_text.text = ""
 	enemy_score_text.text = ""
-	#final_player_score_text.text = str("Player [" + str(player_score) + "]")
-	#final_enemy_score_text.text = str("Enemy [" + str(enemy_score) + "]")
+
 	#Delete All Playing Cards
 	for hand_child in hand.get_children():
 		hand_child.queue_free()
 	for enemy_hand_child in enemy_hand.get_children():
 		enemy_hand_child.queue_free()
-	#await get_tree().create_timer(1).timeout
+	
+	#Clear References
+	active_cards.clear()
+	last_player_card = null
 
 func calculate_player_damage_multiplier() -> float:
 	var multiplier = 1.0
@@ -1159,7 +1159,7 @@ func _on_tripple_button_1_pressed() -> void:
 	if hit_input_locked:
 		return
 		
-	if !dialog_manager.dialog_finished:
+	if !dialog_manager.dialog_finished && button_mode != 2:
 		return
 		
 	tripple_button1.disabled = true
@@ -1192,7 +1192,7 @@ func _on_tripple_button_2_pressed() -> void:
 	if hit_input_locked:
 		return
 		
-	if !dialog_manager.dialog_finished && game_mode != 9 && game_mode != 10:
+	if !dialog_manager.dialog_finished && game_mode != 9 && game_mode != 10 && button_mode != 2:
 		return
 		
 	tripple_button1.disabled = true
@@ -1268,7 +1268,7 @@ func _on_tripple_button_3_pressed() -> void:
 	if hit_input_locked:
 		return
 		
-	if !dialog_manager.dialog_finished:
+	if !dialog_manager.dialog_finished && button_mode != 2:
 		return
 		
 	tripple_button1.disabled = true

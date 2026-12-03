@@ -67,7 +67,6 @@
 [ext_resource type="Shader" uid="uid://vpnnwhniu2hn" path="res://Shader/smokeTest.gdshader" id="45_vs120"]
 [ext_resource type="Texture2D" uid="uid://b7cvktsqwqygy" path="res://Textures/UI/ui_bonus.png" id="55_x6jpx"]
 [ext_resource type="Texture2D" uid="uid://b1clsidl6ysii" path="res://Textures/UI/ui_star.png" id="59_csv17"]
-[ext_resource type="Texture2D" uid="uid://bc8dl1gkgij57" path="res://Textures/UI/ui_archive_icon.png" id="67_6i05k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_45ngr"]
 shader = ExtResource("45_vs120")
@@ -789,10 +788,10 @@ texture_click_mask = SubResource("BitMap_6a4tp")
 
 [node name="Enemy_Score" type="Label" parent="User_Interface" unique_id=2012555226]
 layout_mode = 0
-offset_left = 346.0
-offset_top = 88.0
-offset_right = 373.0
-offset_bottom = 122.0
+offset_left = 320.0
+offset_top = 66.0
+offset_right = 347.0
+offset_bottom = 100.0
 theme_override_font_sizes/font_size = 24
 text = "18"
 horizontal_alignment = 1
@@ -1011,14 +1010,6 @@ texture_normal = ExtResource("23_vm72l")
 position = Vector2(389, 308)
 texture = ExtResource("55_x6jpx")
 
-[node name="Archive_Toggle" type="TextureButton" parent="User_Interface" unique_id=322177529]
-layout_mode = 0
-offset_left = 67.0
-offset_top = 187.0
-offset_right = 91.0
-offset_bottom = 211.0
-texture_normal = ExtResource("67_6i05k")
-
 [node name="Hand" type="Control" parent="." unique_id=248982143]
 layout_mode = 3
 anchors_preset = 0
@@ -1056,4 +1047,3 @@ script = ExtResource("13_rfjv2")
 [connection signal="pressed" from="User_Interface/Hit_Button/HIT_Button" to="Game_Manager" method="_on_hit_button_pressed"]
 [connection signal="pressed" from="User_Interface/Stand_Button/STAND_Button" to="Game_Manager" method="_on_stand_button_pressed"]
 [connection signal="pressed" from="User_Interface/Safe_Button/SAFE_Button" to="Game_Manager" method="_on_safe_button_pressed"]
-[connection signal="pressed" from="User_Interface/Archive_Toggle" to="Game_Manager" method="_on_archive_toggle_pressed"]
