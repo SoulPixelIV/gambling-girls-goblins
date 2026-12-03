@@ -77,4 +77,10 @@ func _set_active_icons(icons: Array[TextureRect], active_count: int, tooltips: A
 	for i in range(icons.size()):
 		icons[i].visible = i < active_count
 		icons[i].tooltip_text = tooltips[i]
+		
+func _hide_active_icons():
+	for i in range(affection_icons.size()):
+		affection_icons[i].visible = false
+	for i in range(mood_icons.size()):
+		mood_icons[i].visible = false
 	

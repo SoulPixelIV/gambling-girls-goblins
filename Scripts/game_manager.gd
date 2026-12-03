@@ -1088,6 +1088,15 @@ func return_to_overworld():
 	safe_used = false
 	
 	game_mode = 1
+	
+	#Clear archived cards
+	archived_cards.clear()
+	for child in card_archive.get_children():
+		child.queue_free()
+		
+	#Hide Bonus Icons
+	status_screen._hide_active_icons()
+	
 	_switch_game_mode(1)
 
 func update_card_archive():
@@ -1405,6 +1414,7 @@ func _switch_game_mode(mode) -> void:
 		enemy_health.show()
 		enemy_name_tag.show()
 		dialog_manager.bonus_field.show()
+		status_screen._update_betting_status() #Show Bonus Icons
 	
 		dialog_manager.dialog_mode = 0
 		dialog_manager._check_dialog_mode() #Update Dialog Mode
@@ -1433,9 +1443,7 @@ func _switch_game_mode(mode) -> void:
 		
 		dialog_manager.reset_ui()
 		
-		#player_healthbar.hide()
 		enemy_healthbar.hide()
-		#player_health.hide()
 		enemy_health.hide()
 		enemy_name_tag.hide()
 	
