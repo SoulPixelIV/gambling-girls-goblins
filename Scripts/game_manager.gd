@@ -1599,6 +1599,8 @@ func _switch_game_mode(mode) -> void:
 		player_healthbar.show()
 		player_health.show()
 		
+		spawn_fthedealer_card2()
+		
 		dialog_manager.dialog_mode = 9
 		dialog_manager._check_dialog_mode() #Update Dialog Mode
 		
@@ -1610,8 +1612,6 @@ func _switch_game_mode(mode) -> void:
 		#Remove Placeholder Texts
 		combat_messages_text.text = ""
 		combat_messages2_text.text = ""
-		
-		spawn_fthedealer_card2()
 		
 		game_mode = 8
 		
