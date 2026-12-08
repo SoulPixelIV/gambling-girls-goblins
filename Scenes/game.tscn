@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cejuxpkjvabav" path="res://Textures/dealer_debug.png" id="5_i6g32"]
 [ext_resource type="Script" uid="uid://dtm1mmgfat4he" path="res://Scripts/overworld_manager.gd" id="5_rfjv2"]
 [ext_resource type="Script" uid="uid://cgfxf55meli1d" path="res://Scripts/game_manager.gd" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://ct5yjbmpk77ct" path="res://Scenes/overworld.tscn" id="6_6i05k"]
 [ext_resource type="Script" uid="uid://djdh5655mwlcm" path="res://Scripts/user_interface.gd" id="6_nb51f"]
 [ext_resource type="Texture2D" uid="uid://bmttochduuoh3" path="res://Textures/Icons/icon_mood_up.png" id="7_1l0tm"]
 [ext_resource type="Texture2D" uid="uid://2bi71acrtr7t" path="res://Textures/UI/ui_background.png" id="7_85qyi"]
@@ -86,6 +87,9 @@ shader_parameter/brightness = 2.0
 shader = ExtResource("4_3dryh")
 shader_parameter/blur_amount = 1.5
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_45ngr"]
+viewport_path = NodePath("Overworld/SubViewport")
+
 [sub_resource type="BitMap" id="BitMap_bu0y5"]
 data = {
 "data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////DwCA////////////////////BwCA////////////////////BwDA////////////////////AwDg////////////////////AQDg////////////////////AQDw////////////////////AAD4//////////////////9/AAD4//////////////////9/AAD8//////////////////8/AAD8//////////////////8/AAD+//////////////////8fAAD///////////////////8PAAD///////////////////8PAID///////////////////8HAMD///////////////////8DAMD///////////////////8DAOD///////////////////8BAOD///////////////////8BAPD///////////////////8AAPj//////////////////38AAPj//////////////////38AAPz//////////////////z8AAP7//////////////////x8AAP7//////////////////x8AAP///////////////////w8AAP///////////////////w8AgP///////////////////wcAwP///////////////////wMAwP///////////////////wMA4P///////////////////wEA8P///////////////////wAA8P///////////////////wAA+P//////////////////fwAA+P//////////////////fwAA/P//////////////////PwAA/v//////////////////HwAA/v//////////////////HwAA////////////////////DwCA////////////////////BwCA////////////////////BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="),
@@ -152,6 +156,16 @@ offset_bottom = 40.0
 mouse_filter = 2
 
 [node name="Line_Container" type="Node2D" parent="Overworld_Interface" unique_id=149820013]
+
+[node name="3D_Overworld" type="TextureRect" parent="." unique_id=687113727]
+offset_left = 172.0
+offset_top = 50.0
+offset_right = 492.0
+offset_bottom = 230.0
+texture = SubResource("ViewportTexture_45ngr")
+expand_mode = 1
+
+[node name="Overworld" parent="." unique_id=589175670 instance=ExtResource("6_6i05k")]
 
 [node name="Overworld_Manager" type="Node2D" parent="." unique_id=1862740814]
 script = ExtResource("5_rfjv2")

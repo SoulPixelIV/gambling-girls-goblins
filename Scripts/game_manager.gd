@@ -9,6 +9,8 @@ extends Node
 @onready var dealer_manager = $"../Dealer"
 @onready var dialog_manager = $"../Dialog_Manager"
 @onready var overworld_manager = $"../Overworld_Manager"
+@onready var overworld = $"../Overworld" #NEW
+@onready var dungeon_overworld = $"../Overworld/SubViewport/Dungeon"
 @onready var overworld_interface = $"../Overworld_Interface"
 @onready var status_screen: Node = $"../User_Interface/Status_Screen"
 @onready var player_healthbar: TextureProgressBar = $"../User_Interface/Player_Healthbar"
@@ -1402,7 +1404,24 @@ func show_stat_numbers(moodAmount: int, affectionAmount: int) -> void:
 		bonus_text_popup.label.add_theme_color_override("font_color", Color.RED)
 
 func _init_ui():
-	_switch_game_mode(1)
+	#_switch_game_mode(1)
+	overworld.process_mode = Node.PROCESS_MODE_INHERIT
+	overworld.show()
+
+######TEST######
+func _input(event):
+	if event.is_action_pressed("ui_up"):
+		dungeon_overworld .move_player(Vector2i.UP)
+
+	elif event.is_action_pressed("ui_down"):
+		dungeon_overworld .move_player(Vector2i.DOWN)
+
+	elif event.is_action_pressed("ui_left"):
+		dungeon_overworld .move_player(Vector2i.LEFT)
+
+	elif event.is_action_pressed("ui_right"):
+		dungeon_overworld.move_player(Vector2i.RIGHT)
+######TEST#####
 
 func _switch_game_mode(mode) -> void:
 	###COMBAT###

@@ -5,18 +5,24 @@
 [ext_resource type="PackedScene" uid="uid://cq7gmgcscaspf" path="res://Prefabs/player.tscn" id="3_i8gr5"]
 [ext_resource type="PackedScene" uid="uid://e2d5lnbpseoi" path="res://Prefabs/Overworld_Dungeon/dungeon_event_tile.tscn" id="3_s368d"]
 
+[sub_resource type="Environment" id="Environment_45ngr"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+
 [node name="Overworld" type="Node3D" unique_id=589175670]
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=401725932]
+transparent_bg = true
+size = Vector2i(480, 270)
+
+[node name="Dungeon" type="Node3D" parent="SubViewport" unique_id=712709027]
 script = ExtResource("1_l45s6")
 tile_scene = ExtResource("2_6s5ae")
 event_tile_scene = ExtResource("3_s368d")
 player_scene = ExtResource("3_i8gr5")
-grid_width = 16
-grid_height = 8
-spacing = 3.5
-tile_count = 10
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1874059806]
-transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, -0.5, 0.5, 40, 12, 25)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport/Dungeon" unique_id=325514787]
+environment = SubResource("Environment_45ngr")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1437216814]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport/Dungeon" unique_id=1437216814]
 transform = Transform3D(1, 0, 0, 0, -0.07471487, 0.99720496, 0, -0.99720496, -0.07471487, 0, 0, 0)

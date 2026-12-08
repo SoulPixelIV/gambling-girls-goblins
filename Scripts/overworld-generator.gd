@@ -1,13 +1,15 @@
 extends Node3D
 
+@onready var game_manager = get_parent().get_parent().get_parent().get_node("Game_Manager")
+
 @export var tile_scene: PackedScene
 @export var event_tile_scene: PackedScene
 @export var player_scene: PackedScene
 
-@export var grid_width = 8
-@export var grid_height = 4
-@export var spacing = 2.2
-@export var tile_count = 8
+@export var grid_width = 16 #16
+@export var grid_height = 8 #8
+@export var spacing = 3.5 #3.5
+@export var tile_count = 10 #5
 
 var player_instance: Node3D
 var player_grid_position: Vector2i
@@ -25,19 +27,6 @@ var room_paths: Array[String] = [
 
 func _ready():
 	generate_dungeon()
-
-func _input(event):
-	if event.is_action_pressed("ui_up"):
-		move_player(Vector2i.UP)
-
-	elif event.is_action_pressed("ui_down"):
-		move_player(Vector2i.DOWN)
-
-	elif event.is_action_pressed("ui_left"):
-		move_player(Vector2i.LEFT)
-
-	elif event.is_action_pressed("ui_right"):
-		move_player(Vector2i.RIGHT)
 
 func load_room(path: String) -> Dictionary:
 	var positions: Array[Vector2i] = []
@@ -233,10 +222,34 @@ func move_player(direction: Vector2i):
 	#Does tile in direction exist?
 	if not occupied_positions.has(target_position):
 		return
-
+	
+	#Move Player
 	player_grid_position = target_position
 	player_instance.position = Vector3(
 		target_position.x * spacing,
 		0.8,
 		target_position.y * spacing
 	)
+	
+	#Check for Event Tile
+	if event_positions.has(player_grid_position):
+		#Remove Event Tile
+		for child in get_children():
+			if child is Node3D and child.position == Vector3(
+				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
+			):
+				child.queue_free()
+
+		#Spawn Tile
+		var new_tile = tile_scene.instantiate() as Node3D
+		add_child(new_tile)
+
+		new_tile.position = Vector3(
+			player_grid_position.x * spacing,
+			0,
+			player_grid_position.y * spacing
+		)
+
+		event_positions.erase(player_grid_position)
+		
+		game_manager._switch_game_mode(10)
