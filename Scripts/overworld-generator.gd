@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var tile_scene: PackedScene
+@export var event_tile_scene: PackedScene
 @export var player_scene: PackedScene
 
 @export var grid_width = 8
@@ -11,14 +12,15 @@ extends Node3D
 var player_instance: Node3D
 var player_grid_position: Vector2i
 var occupied_positions: Array[Vector2i] = [] #Save all positions
+var event_positions: Array[Vector2i] = []
 
 var room_count = 5
 var room_paths: Array[String] = [
-	"res://room_test.txt",
-	"res://room_test2.txt",
-	"res://room_test3.txt",
-	"res://room_test4.txt",
-	"res://room_test5.txt"
+	"res://Rooms/room_test.txt",
+	"res://Rooms/room_test2.txt",
+	"res://Rooms/room_test3.txt",
+	"res://Rooms/room_test4.txt",
+	"res://Rooms/room_test5.txt"
 ]
 
 func _ready():
@@ -37,24 +39,33 @@ func _input(event):
 	elif event.is_action_pressed("ui_right"):
 		move_player(Vector2i.RIGHT)
 
-func load_room(path: String) -> Array[Vector2i]:
+func load_room(path: String) -> Dictionary:
 	var positions: Array[Vector2i] = []
+	var events: Array[Vector2i] = []
 	var file = FileAccess.open(path, FileAccess.READ)
 
 	if file == null:
-		return positions
+		return {}
 
 	var y = 0
 
 	while not file.eof_reached():
 		var line = file.get_line()
 		for x in range(line.length()):
+			var pos = Vector2i(x, y)
 			if line[x] == "#":
-				positions.append(Vector2i(x, y))
+				positions.append(pos)
+			elif line[x] == "!":
+				positions.append(pos)
+				events.append(pos)
 		y += 1
-		
+
 	file.close()
-	return positions
+
+	return {
+		"positions": positions,
+		"events": events
+	}
 
 func get_all_grid_positions() -> Array[Vector2i]:
 	var positions: Array[Vector2i] = []
@@ -104,6 +115,7 @@ func can_place_room(
 
 func generate_dungeon():
 	occupied_positions.clear()
+	event_positions.clear()
 
 	var start_position = Vector2i(
 		grid_width / 2,
@@ -112,7 +124,8 @@ func generate_dungeon():
 
 	occupied_positions.append(start_position)
 	var first_path = room_paths.pick_random()
-	var first_room = load_room(first_path)
+	var first_room_data = load_room(first_path)
+	var first_room: Array[Vector2i] = first_room_data["positions"]
 
 	# Größe des ersten Raums bestimmen
 	var max_x = 0
@@ -127,20 +140,22 @@ func generate_dungeon():
 		(grid_width - max_x - 1) / 2,
 		(grid_height - max_y - 1) / 2
 	)
-
+	
+	#Tiles
 	for pos in first_room:
 		occupied_positions.append(pos + first_offset)
-
+	#Event Tiles
+	for pos in first_room_data["events"]:
+		event_positions.append(pos + first_offset)
 
 	# Weitere Räume platzieren
 	for i in range(room_count - 1):
-
 		var possible_placements: Array[Dictionary] = []
 
 		# Alle Raumdateien durchprobieren
 		for path in room_paths:
-
-			var room = load_room(path)
+			var room_data = load_room(path)
+			var room: Array[Vector2i] = room_data["positions"]
 
 			if room.is_empty():
 				continue
@@ -154,6 +169,7 @@ func generate_dungeon():
 					if can_place_room(room, offset, true):
 						possible_placements.append({
 							"room": room,
+							"events": room_data["events"],
 							"offset": offset
 						})
 
@@ -168,19 +184,26 @@ func generate_dungeon():
 		var selected_room: Array[Vector2i] = placement["room"]
 		var selected_offset: Vector2i = placement["offset"]
 
-		# Raum zum Dungeon hinzufügen
+		#Tiles
 		for pos in selected_room:
-
 			var world_pos = pos + selected_offset
-
 			occupied_positions.append(world_pos)
+
+		#Event Tiles
+		for pos in placement["events"]:
+			event_positions.append(pos + selected_offset)
 
 	spawn_tiles()
 	spawn_player()
 	
 func spawn_tiles():
 	for pos in occupied_positions:
-		var tile = tile_scene.instantiate() as Node3D
+		var scene = tile_scene
+
+		if event_positions.has(pos):
+			scene = event_tile_scene
+
+		var tile = scene.instantiate() as Node3D
 		add_child(tile)
 
 		tile.position = Vector3(

@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://ct5yjbmpk77ct"]
 
 [ext_resource type="Script" uid="uid://0q2cl7nf2mxw" path="res://Scripts/overworld-generator.gd" id="1_l45s6"]
-[ext_resource type="PackedScene" uid="uid://isaefy0ydklq" path="res://Prefabs/dungeon_tile.tscn" id="2_6s5ae"]
+[ext_resource type="PackedScene" uid="uid://isaefy0ydklq" path="res://Prefabs/Overworld_Dungeon/dungeon_tile.tscn" id="2_6s5ae"]
 [ext_resource type="PackedScene" uid="uid://cq7gmgcscaspf" path="res://Prefabs/player.tscn" id="3_i8gr5"]
+[ext_resource type="PackedScene" uid="uid://e2d5lnbpseoi" path="res://Prefabs/Overworld_Dungeon/dungeon_event_tile.tscn" id="3_s368d"]
 
 [node name="Overworld" type="Node3D" unique_id=589175670]
 script = ExtResource("1_l45s6")
 tile_scene = ExtResource("2_6s5ae")
+event_tile_scene = ExtResource("3_s368d")
 player_scene = ExtResource("3_i8gr5")
 grid_width = 16
 grid_height = 8
