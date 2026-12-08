@@ -10,6 +10,7 @@ extends Node
 @onready var dialog_manager = $"../Dialog_Manager"
 @onready var overworld_manager = $"../Overworld_Manager"
 @onready var overworld = $"../Overworld" #NEW
+@onready var overworld_texture = $"../3D_Overworld"
 @onready var dungeon_overworld = $"../Overworld/SubViewport/Dungeon"
 @onready var overworld_interface = $"../Overworld_Interface"
 @onready var status_screen: Node = $"../User_Interface/Status_Screen"
@@ -1404,12 +1405,13 @@ func show_stat_numbers(moodAmount: int, affectionAmount: int) -> void:
 		bonus_text_popup.label.add_theme_color_override("font_color", Color.RED)
 
 func _init_ui():
-	#_switch_game_mode(1)
-	overworld.process_mode = Node.PROCESS_MODE_INHERIT
-	overworld.show()
+	_switch_game_mode(1)
 
 ######TEST######
 func _input(event):
+	if game_mode != 1:
+		return
+		
 	if event.is_action_pressed("ui_up"):
 		dungeon_overworld .move_player(Vector2i.UP)
 
@@ -1470,13 +1472,10 @@ func _switch_game_mode(mode) -> void:
 		dialog_manager._check_dialog_mode() #Update Dialog Mode
 		
 		#Show Overworld
-		overworld_manager.process_mode = Node.PROCESS_MODE_INHERIT
-		overworld_manager.show()
-		overworld_interface.show()
-		
-		if !dungeon_generated:
-			overworld_manager._generate_dungeon()
-			dungeon_generated = true
+		overworld.process_mode = Node.PROCESS_MODE_INHERIT
+		overworld.show()
+		overworld_texture.show()
+
 		game_mode = 1
 		
 		if enemy != null:
@@ -1694,9 +1693,9 @@ func _switch_game_mode(mode) -> void:
 		dialog_manager._check_dialog_mode() #Update Dialog Mode
 		
 		#Hide Overworld
-		overworld_manager.process_mode = Node.PROCESS_MODE_DISABLED
-		overworld_manager.hide()
-		overworld_interface.hide()
+		overworld.process_mode = Node.PROCESS_MODE_DISABLED
+		overworld.hide()
+		overworld_texture.hide()
 		
 		#Remove Placeholder Texts
 		combat_messages_text.text = ""
