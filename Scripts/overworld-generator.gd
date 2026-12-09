@@ -238,6 +238,26 @@ func generate_dungeon():
 		#Heal Tiles
 		for pos in placement["heal"]:
 			heal_positions.append(pos + selected_offset)
+			
+	# Exit Room
+	var exit_room = load_room("res://Rooms/room_test_exit.txt")
+	var exit_room_positions: Array[Vector2i] = exit_room["positions"]
+
+	var possible_exit_placements: Array[Vector2i] = []
+
+	for x in range(-10, grid_width + 10):
+		for y in range(-10, grid_height + 10):
+			var offset = Vector2i(x, y)
+
+			if can_place_room(exit_room_positions, offset, true):
+				possible_exit_placements.append(offset)
+
+	if not possible_exit_placements.is_empty():
+		var exit_offset = possible_exit_placements.pick_random()
+		for pos in exit_room["positions"]:
+			occupied_positions.append(pos + exit_offset)
+		for pos in exit_room["exit"]:
+			exit_positions.append(pos + exit_offset)
 
 	spawn_tiles()
 	spawn_player()
