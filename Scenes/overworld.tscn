@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://isaefy0ydklq" path="res://Prefabs/Overworld_Dungeon/dungeon_tile.tscn" id="2_6s5ae"]
 [ext_resource type="PackedScene" uid="uid://cq7gmgcscaspf" path="res://Prefabs/player.tscn" id="3_i8gr5"]
 [ext_resource type="PackedScene" uid="uid://e2d5lnbpseoi" path="res://Prefabs/Overworld_Dungeon/dungeon_event_tile.tscn" id="3_s368d"]
+[ext_resource type="PackedScene" uid="uid://ddt5u4vtf4sid" path="res://Prefabs/Overworld_Dungeon/dungeon_combat_tile.tscn" id="4_2ngsa"]
+[ext_resource type="PackedScene" uid="uid://djpoegxjdfcww" path="res://Prefabs/Overworld_Dungeon/dungeon_danger_tile.tscn" id="5_auytq"]
+[ext_resource type="PackedScene" uid="uid://b3kv0gyd5k6yy" path="res://Prefabs/Overworld_Dungeon/dungeon_exit_tile.tscn" id="6_c0h7r"]
+[ext_resource type="PackedScene" uid="uid://djhrhbknw2uba" path="res://Prefabs/Overworld_Dungeon/dungeon_heal_tile.tscn" id="7_v1c68"]
 
 [sub_resource type="Environment" id="Environment_45ngr"]
 background_mode = 1
@@ -19,6 +23,10 @@ size = Vector2i(480, 270)
 script = ExtResource("1_l45s6")
 tile_scene = ExtResource("2_6s5ae")
 event_tile_scene = ExtResource("3_s368d")
+combat_tile_scene = ExtResource("4_2ngsa")
+danger_tile_scene = ExtResource("5_auytq")
+exit_tile_scene = ExtResource("6_c0h7r")
+heal_tile_scene = ExtResource("7_v1c68")
 player_scene = ExtResource("3_i8gr5")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport/Dungeon" unique_id=325514787]

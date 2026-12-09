@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ddt5u4vtf4sid"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0uj4g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvcaq"]
+albedo_color = Color(0.6039216, 0.043137256, 0, 1)
+
+[node name="Dungeon_Combat_Tile" type="Node3D" unique_id=1148048243]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1866786620]
+transform = Transform3D(3, 0, 0, 0, 0.5, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("BoxMesh_0uj4g")
+surface_material_override/0 = SubResource("StandardMaterial3D_tvcaq")

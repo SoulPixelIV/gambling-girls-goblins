@@ -4,6 +4,11 @@ extends Node3D
 
 @export var tile_scene: PackedScene
 @export var event_tile_scene: PackedScene
+@export var combat_tile_scene: PackedScene
+@export var danger_tile_scene: PackedScene
+@export var exit_tile_scene: PackedScene
+@export var heal_tile_scene: PackedScene
+
 @export var player_scene: PackedScene
 
 @export var grid_width = 16 #16
@@ -13,8 +18,13 @@ extends Node3D
 
 var player_instance: Node3D
 var player_grid_position: Vector2i
+
 var occupied_positions: Array[Vector2i] = [] #Save all positions
 var event_positions: Array[Vector2i] = []
+var combat_positions: Array[Vector2i] = []
+var danger_positions: Array[Vector2i] = []
+var exit_positions: Array[Vector2i] = []
+var heal_positions: Array[Vector2i] = []
 
 var room_count = 5
 var room_paths: Array[String] = [
@@ -31,6 +41,10 @@ func _ready():
 func load_room(path: String) -> Dictionary:
 	var positions: Array[Vector2i] = []
 	var events: Array[Vector2i] = []
+	var combat: Array[Vector2i] = []
+	var danger: Array[Vector2i] = []
+	var exit: Array[Vector2i] = []
+	var heal: Array[Vector2i] = []
 	var file = FileAccess.open(path, FileAccess.READ)
 
 	if file == null:
@@ -47,13 +61,29 @@ func load_room(path: String) -> Dictionary:
 			elif line[x] == "!":
 				positions.append(pos)
 				events.append(pos)
+			elif line[x] == "X":
+				positions.append(pos)
+				combat.append(pos)
+			elif line[x] == "Y":
+				positions.append(pos)
+				danger.append(pos)
+			elif line[x] == "E":
+				positions.append(pos)
+				exit.append(pos)
+			elif line[x] == "H":
+				positions.append(pos)
+				heal.append(pos)
 		y += 1
 
 	file.close()
 
 	return {
 		"positions": positions,
-		"events": events
+		"events": events,
+		"combat": combat,
+		"danger": danger,
+		"exit": exit,
+		"heal": heal,
 	}
 
 func get_all_grid_positions() -> Array[Vector2i]:
@@ -136,6 +166,18 @@ func generate_dungeon():
 	#Event Tiles
 	for pos in first_room_data["events"]:
 		event_positions.append(pos + first_offset)
+	#Combat Tiles
+	for pos in first_room_data["combat"]:
+		combat_positions.append(pos + first_offset)
+	#Danger Tiles
+	for pos in first_room_data["danger"]:
+		danger_positions.append(pos + first_offset)
+	#Exit Tiles
+	for pos in first_room_data["exit"]:
+		exit_positions.append(pos + first_offset)
+	#Heal Tiles
+	for pos in first_room_data["heal"]:
+		heal_positions.append(pos + first_offset)
 
 	# Weitere Räume platzieren
 	for i in range(room_count - 1):
@@ -159,6 +201,10 @@ func generate_dungeon():
 						possible_placements.append({
 							"room": room,
 							"events": room_data["events"],
+							"combat": room_data["combat"],
+							"danger": room_data["danger"],
+							"exit": room_data["exit"],
+							"heal": room_data["heal"],
 							"offset": offset
 						})
 
@@ -177,10 +223,21 @@ func generate_dungeon():
 		for pos in selected_room:
 			var world_pos = pos + selected_offset
 			occupied_positions.append(world_pos)
-
 		#Event Tiles
 		for pos in placement["events"]:
 			event_positions.append(pos + selected_offset)
+		#Combat Tiles
+		for pos in placement["combat"]:
+			combat_positions.append(pos + selected_offset)
+		#Danger Tiles
+		for pos in placement["danger"]:
+			danger_positions.append(pos + selected_offset)
+		#Exit Tiles
+		for pos in placement["exit"]:
+			exit_positions.append(pos + selected_offset)
+		#Heal Tiles
+		for pos in placement["heal"]:
+			heal_positions.append(pos + selected_offset)
 
 	spawn_tiles()
 	spawn_player()
@@ -191,6 +248,14 @@ func spawn_tiles():
 
 		if event_positions.has(pos):
 			scene = event_tile_scene
+		if combat_positions.has(pos):
+			scene = combat_tile_scene
+		if danger_positions.has(pos):
+			scene = danger_tile_scene
+		if exit_positions.has(pos):
+			scene = exit_tile_scene
+		if heal_positions.has(pos):
+			scene = heal_tile_scene
 
 		var tile = scene.instantiate() as Node3D
 		add_child(tile)
