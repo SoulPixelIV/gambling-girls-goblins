@@ -1444,6 +1444,7 @@ func _switch_game_mode(mode) -> void:
 		overworld_manager.process_mode = Node.PROCESS_MODE_DISABLED
 		overworld_manager.hide()
 		overworld_interface.hide()
+		overworld_texture.hide()
 		
 		########## MOVE TO OWN FUNCTION #########################
 		spawn_new_enemy()

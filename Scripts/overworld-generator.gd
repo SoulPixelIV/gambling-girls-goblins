@@ -316,7 +316,7 @@ func move_player(direction: Vector2i):
 		target_position.y * spacing
 	)
 	
-	#Check for Event Tile
+	################ EVENT TILE ##################
 	if event_positions.has(player_grid_position):
 		#Remove Event Tile
 		for child in get_children():
@@ -336,5 +336,28 @@ func move_player(direction: Vector2i):
 		)
 
 		event_positions.erase(player_grid_position)
-		
 		game_manager._switch_game_mode(10)
+	###############################################
+	################ COMBAT TILE ##################
+	if combat_positions.has(player_grid_position):
+		#Remove Combat Tile
+		for child in get_children():
+			if child is Node3D and child.position == Vector3(
+				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
+			):
+				child.queue_free()
+
+		#Spawn Tile
+		var new_tile = tile_scene.instantiate() as Node3D
+		add_child(new_tile)
+
+		new_tile.position = Vector3(
+			player_grid_position.x * spacing,
+			0,
+			player_grid_position.y * spacing
+		)
+
+		combat_positions.erase(player_grid_position)
+		game_manager._switch_game_mode(0)
+		Global.enemy_count += 1
+	###############################################
