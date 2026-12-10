@@ -383,3 +383,29 @@ func move_player(direction: Vector2i):
 		danger_positions.erase(player_grid_position)
 		game_manager._switch_game_mode(9)
 	###############################################
+	################ EXIT TILE ##################
+	if exit_positions.has(player_grid_position):
+		pass
+	###############################################
+	################ HEAL TILE ##################
+	if heal_positions.has(player_grid_position):
+		#Remove Heal Tile
+		for child in get_children():
+			if child is Node3D and child.position == Vector3(
+				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
+			):
+				child.queue_free()
+
+		#Spawn Tile
+		var new_tile = tile_scene.instantiate() as Node3D
+		add_child(new_tile)
+
+		new_tile.position = Vector3(
+			player_grid_position.x * spacing,
+			0,
+			player_grid_position.y * spacing
+		)
+
+		heal_positions.erase(player_grid_position)
+		game_manager._switch_game_mode(2)
+	###############################################

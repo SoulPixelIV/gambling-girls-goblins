@@ -1497,6 +1497,7 @@ func _switch_game_mode(mode) -> void:
 		overworld_manager.process_mode = Node.PROCESS_MODE_DISABLED
 		overworld_manager.hide()
 		overworld_interface.hide()
+		overworld_texture.hide()
 		
 		player_healthbar.max_value = max_health #Set Maximum Healthbar
 		player_health.text = str(health) + "/" + str(max_health) + " HP"
