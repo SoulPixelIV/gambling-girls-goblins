@@ -361,3 +361,25 @@ func move_player(direction: Vector2i):
 		game_manager._switch_game_mode(0)
 		Global.enemy_count += 1
 	###############################################
+	################ DANGER TILE ##################
+	if danger_positions.has(player_grid_position):
+		#Remove Danger Tile
+		for child in get_children():
+			if child is Node3D and child.position == Vector3(
+				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
+			):
+				child.queue_free()
+
+		#Spawn Tile
+		var new_tile = tile_scene.instantiate() as Node3D
+		add_child(new_tile)
+
+		new_tile.position = Vector3(
+			player_grid_position.x * spacing,
+			0,
+			player_grid_position.y * spacing
+		)
+
+		danger_positions.erase(player_grid_position)
+		game_manager._switch_game_mode(9)
+	###############################################
