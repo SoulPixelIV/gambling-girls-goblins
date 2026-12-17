@@ -1,6 +1,7 @@
 extends Node3D
 
 @onready var game_manager = get_parent().get_parent().get_parent().get_node("Game_Manager")
+@onready var tile_parent = $Tiles
 
 @export var tile_scene: PackedScene
 @export var event_tile_scene: PackedScene
@@ -262,6 +263,21 @@ func generate_dungeon():
 	spawn_tiles()
 	spawn_player()
 	
+func reset_dungeon():
+	for child in tile_parent.get_children():
+		child.queue_free()
+		
+	player_instance = null
+	
+	occupied_positions.clear()
+	event_positions.clear()
+	combat_positions.clear()
+	danger_positions.clear()
+	exit_positions.clear()
+	heal_positions.clear()
+
+	generate_dungeon()
+	
 func spawn_tiles():
 	for pos in occupied_positions:
 		var scene = tile_scene
@@ -278,7 +294,7 @@ func spawn_tiles():
 			scene = heal_tile_scene
 
 		var tile = scene.instantiate() as Node3D
-		add_child(tile)
+		tile_parent.add_child(tile)
 
 		tile.position = Vector3(
 			pos.x * spacing,
@@ -293,7 +309,7 @@ func spawn_player():
 	player_grid_position = occupied_positions.pick_random()
 
 	player_instance = player_scene.instantiate() as Node3D
-	add_child(player_instance)
+	tile_parent.add_child(player_instance)
 
 	player_instance.position = Vector3(
 		player_grid_position.x * spacing,
@@ -385,7 +401,8 @@ func move_player(direction: Vector2i):
 	###############################################
 	################ EXIT TILE ##################
 	if exit_positions.has(player_grid_position):
-		pass
+		reset_dungeon()
+		Global.layer_count += 1
 	###############################################
 	################ HEAL TILE ##################
 	if heal_positions.has(player_grid_position):

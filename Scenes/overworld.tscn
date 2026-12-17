@@ -34,3 +34,5 @@ environment = SubResource("Environment_45ngr")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport/Dungeon" unique_id=1437216814]
 transform = Transform3D(1, 0, 0, 0, -0.07471487, 0.99720496, 0, -0.99720496, -0.07471487, 0, 0, 0)
+
+[node name="Tiles" type="Node3D" parent="SubViewport/Dungeon" unique_id=1371048021]
