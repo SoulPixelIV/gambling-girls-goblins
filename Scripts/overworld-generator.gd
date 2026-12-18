@@ -427,3 +427,14 @@ func move_player(target_position: Vector2i):
 		heal_positions.erase(player_grid_position)
 		game_manager._switch_game_mode(2)
 	###############################################
+
+func is_valid_move(target_position: Vector2i) -> bool:
+	var difference = target_position - player_grid_position
+
+	if abs(difference.x) + abs(difference.y) != 1:
+		return false
+
+	if not occupied_positions.has(target_position):
+		return false
+
+	return true

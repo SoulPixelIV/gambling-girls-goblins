@@ -8,7 +8,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 func _gui_input(event):
-	#MOUSE MOVE
 	if event is InputEventMouseMotion:
 		var hit = raycast_tile(event.position)
 
@@ -16,12 +15,19 @@ func _gui_input(event):
 			var collider = hit["collider"]
 			var tile = collider.get_parent()
 
-			if tile != hovered_tile:
+			var grid_position = tile.get_meta("grid_position")
+
+			if dungeon.is_valid_move(grid_position):
+				if tile != hovered_tile:
+					if hovered_tile != null:
+						hovered_tile.set_highlight(false)
+
+					hovered_tile = tile
+					hovered_tile.set_highlight(true)
+			else:
 				if hovered_tile != null:
 					hovered_tile.set_highlight(false)
-
-				hovered_tile = tile
-				hovered_tile.set_highlight(true)
+					hovered_tile = null
 		else:
 			if hovered_tile != null:
 				hovered_tile.set_highlight(false)
@@ -37,7 +43,8 @@ func _gui_input(event):
 
 				var grid_position = tile.get_meta("grid_position")
 
-				dungeon.move_player(grid_position)
+				if dungeon.is_valid_move(grid_position):
+					dungeon.move_player(grid_position)
 				
 func raycast_tile(local_mouse_position: Vector2) -> Dictionary:
 	var camera = dungeon_viewport.get_camera_3d()

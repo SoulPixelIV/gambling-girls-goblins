@@ -813,6 +813,7 @@ text = "18"
 horizontal_alignment = 1
 
 [node name="Value_Star" type="TextureRect" parent="User_Interface" unique_id=1602444580]
+visible = false
 layout_mode = 0
 offset_left = 14.0
 offset_top = 104.0
