@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cejuxpkjvabav" path="res://Textures/dealer_debug.png" id="5_i6g32"]
 [ext_resource type="Script" uid="uid://dtm1mmgfat4he" path="res://Scripts/overworld_manager.gd" id="5_rfjv2"]
 [ext_resource type="Script" uid="uid://cgfxf55meli1d" path="res://Scripts/game_manager.gd" id="5_wowpa"]
+[ext_resource type="Script" uid="uid://b2fdx05k54hhp" path="res://Scripts/cam_tile_detector.gd" id="6_1kfie"]
 [ext_resource type="PackedScene" uid="uid://ct5yjbmpk77ct" path="res://Scenes/overworld.tscn" id="6_6i05k"]
 [ext_resource type="Script" uid="uid://djdh5655mwlcm" path="res://Scripts/user_interface.gd" id="6_nb51f"]
 [ext_resource type="Texture2D" uid="uid://bmttochduuoh3" path="res://Textures/Icons/icon_mood_up.png" id="7_1l0tm"]
@@ -164,6 +165,7 @@ offset_right = 492.0
 offset_bottom = 230.0
 texture = SubResource("ViewportTexture_45ngr")
 expand_mode = 1
+script = ExtResource("6_1kfie")
 
 [node name="Overworld" parent="." unique_id=589175670 instance=ExtResource("6_6i05k")]
 

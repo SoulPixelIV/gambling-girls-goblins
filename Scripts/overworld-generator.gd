@@ -296,6 +296,7 @@ func spawn_tiles():
 		var tile = scene.instantiate() as Node3D
 		tile_parent.add_child(tile)
 
+		tile.set_meta("grid_position", pos)
 		tile.position = Vector3(
 			pos.x * spacing,
 			0,
@@ -317,14 +318,10 @@ func spawn_player():
 		player_grid_position.y * spacing
 	)
 	
-func move_player(direction: Vector2i):
-	var target_position = player_grid_position + direction
-
-	#Does tile in direction exist?
-	if not occupied_positions.has(target_position):
+func move_player(target_position: Vector2i):
+	if target_position == player_grid_position:
 		return
-	
-	#Move Player
+
 	player_grid_position = target_position
 	player_instance.position = Vector3(
 		target_position.x * spacing,
@@ -335,7 +332,7 @@ func move_player(direction: Vector2i):
 	################ EVENT TILE ##################
 	if event_positions.has(player_grid_position):
 		#Remove Event Tile
-		for child in get_children():
+		for child in tile_parent.get_children():
 			if child is Node3D and child.position == Vector3(
 				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
 			):
@@ -343,13 +340,14 @@ func move_player(direction: Vector2i):
 
 		#Spawn Tile
 		var new_tile = tile_scene.instantiate() as Node3D
-		add_child(new_tile)
+		tile_parent.add_child(new_tile)
 
 		new_tile.position = Vector3(
 			player_grid_position.x * spacing,
 			0,
 			player_grid_position.y * spacing
 		)
+		new_tile.set_meta("grid_position", player_grid_position)
 
 		event_positions.erase(player_grid_position)
 		game_manager._switch_game_mode(10)
@@ -357,7 +355,7 @@ func move_player(direction: Vector2i):
 	################ COMBAT TILE ##################
 	if combat_positions.has(player_grid_position):
 		#Remove Combat Tile
-		for child in get_children():
+		for child in tile_parent.get_children():
 			if child is Node3D and child.position == Vector3(
 				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
 			):
@@ -365,13 +363,14 @@ func move_player(direction: Vector2i):
 
 		#Spawn Tile
 		var new_tile = tile_scene.instantiate() as Node3D
-		add_child(new_tile)
+		tile_parent.add_child(new_tile)
 
 		new_tile.position = Vector3(
 			player_grid_position.x * spacing,
 			0,
 			player_grid_position.y * spacing
 		)
+		new_tile.set_meta("grid_position", player_grid_position)
 
 		combat_positions.erase(player_grid_position)
 		game_manager._switch_game_mode(0)
@@ -380,7 +379,7 @@ func move_player(direction: Vector2i):
 	################ DANGER TILE ##################
 	if danger_positions.has(player_grid_position):
 		#Remove Danger Tile
-		for child in get_children():
+		for child in tile_parent.get_children():
 			if child is Node3D and child.position == Vector3(
 				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
 			):
@@ -388,13 +387,14 @@ func move_player(direction: Vector2i):
 
 		#Spawn Tile
 		var new_tile = tile_scene.instantiate() as Node3D
-		add_child(new_tile)
+		tile_parent.add_child(new_tile)
 
 		new_tile.position = Vector3(
 			player_grid_position.x * spacing,
 			0,
 			player_grid_position.y * spacing
 		)
+		new_tile.set_meta("grid_position", player_grid_position)
 
 		danger_positions.erase(player_grid_position)
 		game_manager._switch_game_mode(9)
@@ -407,7 +407,7 @@ func move_player(direction: Vector2i):
 	################ HEAL TILE ##################
 	if heal_positions.has(player_grid_position):
 		#Remove Heal Tile
-		for child in get_children():
+		for child in tile_parent.get_children():
 			if child is Node3D and child.position == Vector3(
 				player_grid_position.x * spacing, 0, player_grid_position.y * spacing
 			):
@@ -415,13 +415,14 @@ func move_player(direction: Vector2i):
 
 		#Spawn Tile
 		var new_tile = tile_scene.instantiate() as Node3D
-		add_child(new_tile)
+		tile_parent.add_child(new_tile)
 
 		new_tile.position = Vector3(
 			player_grid_position.x * spacing,
 			0,
 			player_grid_position.y * spacing
 		)
+		new_tile.set_meta("grid_position", player_grid_position)
 
 		heal_positions.erase(player_grid_position)
 		game_manager._switch_game_mode(2)
