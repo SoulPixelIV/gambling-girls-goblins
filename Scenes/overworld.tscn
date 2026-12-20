@@ -33,6 +33,7 @@ player_scene = ExtResource("3_i8gr5")
 environment = SubResource("Environment_45ngr")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport/Dungeon" unique_id=1437216814]
-transform = Transform3D(1, 0, 0, 0, -0.07471487, 0.99720496, 0, -0.99720496, -0.07471487, 0, 0, 0)
+transform = Transform3D(-0.86204505, 0.48906386, 0.13302225, 0.059391204, -0.16317596, 0.9848077, 0.5033399, 0.85684896, 0.11161893, 0, 66.13251, 0)
+light_color = Color(0.99999946, 0.8914983, 0.895135, 1)
 
 [node name="Tiles" type="Node3D" parent="SubViewport/Dungeon" unique_id=1371048021]
