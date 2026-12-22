@@ -220,15 +220,11 @@ func _check_dialog_mode() -> void:
 		tripple_button2_label.show()
 		tripple_button3_label.hide()
 		
-		tripple_button2.text = "Back to Overworld"
+		tripple_button2_label.text = "Back to Overworld"
 		
 		tripple_button1.tooltip_text = ""
 		tripple_button2.tooltip_text = ""
 		tripple_button3.tooltip_text = ""
-		
-		tripple_button2.modulate = Color.ROYAL_BLUE
-		
-		#dialog_user.text = ""
 		
 		await type_text(_random_health_line())
 		

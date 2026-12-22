@@ -5,7 +5,7 @@
 [sub_resource type="BoxMesh" id="BoxMesh_0uj4g"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvcaq"]
-albedo_color = Color(1, 0.5294118, 0, 1)
+albedo_color = Color(0.5688248, 0.00027521164, 0.58075243, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7v2xj"]
 
