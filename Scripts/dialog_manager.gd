@@ -689,7 +689,7 @@ func _on_answer_5_button_pressed() -> void:
 	_check_dialog_mode()
 	await type_text_user(_random_doubledown_user_line())
 	#Add Funny Stat
-	Global.player_funny_stat += 4
+	Global.player_funny_stat += 1
 
 func _on_answer_6_button_pressed() -> void:
 	dialog_mode = 1
@@ -698,7 +698,7 @@ func _on_answer_6_button_pressed() -> void:
 	_check_dialog_mode()
 	await type_text_user(_random_doubledown_user_line())
 	#Add Funny Stat
-	Global.player_funny_stat += 4
+	Global.player_funny_stat += 1
 
 func type_text(full_text: String) -> void:
 	typing_token += 1

@@ -43,6 +43,11 @@ extends Node
 @onready var drunkard_enemy = preload("res://Prefabs/drunkard.tscn")
 @onready var bonus_text = preload("res://Prefabs/bonus_text.tscn")
 
+@onready var label1 = $"label1"
+@onready var label2 = $"label2"
+@onready var label3 = $"label3"
+@onready var label4 = $"label4"
+
 @onready var temp_text: Label = $"../User_Interface/Status_Screen/temp_label"
 
 var enemy = null
@@ -180,6 +185,11 @@ func _ready() -> void:
 	enemy_score_text.text = ""
 	
 func _process(delta: float) -> void:
+	label1.text = "boring " + str(Global.player_boring_stat)
+	label2.text = "funny " + str(Global.player_funny_stat)
+	label3.text = "lucky " + str(Global.player_lucky_stat)
+	label4.text = "unlucky " + str(Global.player_unlucky_stat)
+	
 	if hit_input_locked:
 		return
 		
@@ -344,12 +354,12 @@ func _on_stand_button_pressed() -> void:
 				player_out = true
 				
 				#Add Boring Stat
-				if player_score <= 9:
-					Global.player_boring_stat += 4
+				if player_score <= 10:
+					Global.player_boring_stat += 6
 					#Update Dialog
 					await dialog_manager.type_text(dialog_manager._random_disappointed_line())
-				elif player_score <= 12:
-					Global.player_boring_stat += 2
+				elif player_score <= 13:
+					Global.player_boring_stat += 4
 					#Update Dialog
 					await dialog_manager.type_text(dialog_manager._random_disappointed_line())
 				
@@ -1289,7 +1299,7 @@ func _on_tripple_button_3_pressed() -> void:
 		
 	if game_mode == 2:
 		#Add Funny Stat
-		Global.player_funny_stat += 3
+		Global.player_funny_stat += 1
 		#Update Dialog
 		#await dialog_manager.type_text(dialog_manager._random_funny_line())
 		_switch_game_mode(7)
@@ -1325,7 +1335,7 @@ func _on_double_button_pressed() -> void:
 			combat_messages_text.text = ""
 			
 			#Add Funny Stat
-			Global.player_funny_stat += 4
+			#Global.player_funny_stat += 4
 			#Update Dialog
 			await dialog_manager.type_text(dialog_manager._random_funny_line())
 
@@ -1715,12 +1725,15 @@ func _switch_game_mode(mode) -> void:
 			ultra_card_mode = true
 			ultra_cards_remaining = 3
 			
+			Global.player_boring_stat -= 3
+			
 			#await get_tree().create_timer(5).timeout
 			#_switch_game_mode(5)
 
 		elif highest_stat == Global.player_funny_stat:
 			funny_talk_stacks += 1
 			combat_messages_text.text = "Player Damage Multiplicator increases by +0.5"
+			Global.player_funny_stat -= 3
 
 		elif highest_stat == Global.player_unlucky_stat:
 			health += 7
@@ -1729,6 +1742,7 @@ func _switch_game_mode(mode) -> void:
 			player_healthbar.value = health
 			player_health.text = str(health) + "/" + str(max_health) + " HP"
 			combat_messages_text.text = "You heal 7 HP"
+			Global.player_unlucky_stat -= 3
 
 		elif highest_stat == Global.player_lucky_stat:
 			combat_messages_text.text = "Deciding either Event Node or Danger Node"
@@ -1739,6 +1753,7 @@ func _switch_game_mode(mode) -> void:
 			else:
 				# 50% Danger Node
 				_switch_game_mode(9)
+			Global.player_lucky_stat -= 3
 
 ###### ALWAYS CALL AFTER DECK IS BEING CHANGED ######
 func _reset_combat_deck():
