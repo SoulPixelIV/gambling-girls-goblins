@@ -233,7 +233,7 @@ func generate_dungeon():
 			event_positions.append(pos + selected_offset)
 		#Combat Tiles
 		for pos in placement["combat"]:
-			combat_positions.append(pos + selected_offset)
+			occupied_positions.append(pos + selected_offset)
 		#Danger Tiles
 		for pos in placement["danger"]:
 			danger_positions.append(pos + selected_offset)
