@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://7h3hgqnhf3ac"]
+
+[ext_resource type="Script" uid="uid://b4ya05d1b4u5a" path="res://Scripts/Overworld/enemy_icon.gd" id="1_bjdx7"]
+[ext_resource type="PackedScene" uid="uid://bx1nku8td77cf" path="res://Models/Enemy_Icon/enemy_icon.glb" id="2_de3qk"]
+
+[node name="Enemy_Icon" type="Node3D" unique_id=1148048243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_bjdx7")
+
+[node name="enemy_icon" parent="." unique_id=668592436 instance=ExtResource("2_de3qk")]
+transform = Transform3D(0.39847788, -0.034862295, 0, 0.034729633, 0.39696157, -0.034862295, 0.003038449, 0.034729633, 0.39847788, 0, 0, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="enemy_icon" unique_id=1429947130]
+transform = Transform3D(2.4904869, 0.018990345, -0.21706043, -0.21788956, 0.2170601, -2.48101, -3.094665e-08, 2.4904869, 0.21788926, -0.609678, -6.968652, 0.6120069)
+light_energy = 14.423
+spot_range = 5.664703
+spot_attenuation = -0.28
+spot_angle = 38.28784
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="enemy_icon" unique_id=1771470159]
+transform = Transform3D(-2.490487, 0.018990345, 0.21706022, 0.21788934, 0.21706018, 2.4810097, 4.40293e-08, 2.490487, -0.2178893, 0.58999574, 6.743681, -0.59224904)
+light_energy = 14.423
+spot_range = 2.6607466
+spot_attenuation = -0.28
+spot_angle = 38.28784
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="enemy_icon" unique_id=2031461655]
+transform = Transform3D(-2.4904869, 0.21706021, -0.018990295, 0.21788932, 2.48101, -0.21706025, 4.470348e-08, -0.21788941, -2.4904866, 0.05607777, 0.6409692, -5.2132716)
+light_energy = 14.423
+spot_range = 2.6607466
+spot_attenuation = -0.28
+spot_angle = 43.818443
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="enemy_icon" unique_id=1119091114]
+transform = Transform3D(2.4904869, 0.21706025, 0.018990075, -0.21788932, 2.4810097, 0.21706031, 1.757678e-07, -0.21788944, 2.4904866, 0.14081505, 1.6095333, 5.8997483)
+light_energy = 14.423
+spot_range = 2.6607466
+spot_attenuation = -0.28
+spot_angle = 43.818443

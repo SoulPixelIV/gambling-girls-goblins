@@ -185,11 +185,6 @@ func _ready() -> void:
 	enemy_score_text.text = ""
 	
 func _process(delta: float) -> void:
-	label1.text = "boring " + str(Global.player_boring_stat)
-	label2.text = "funny " + str(Global.player_funny_stat)
-	label3.text = "lucky " + str(Global.player_lucky_stat)
-	label4.text = "unlucky " + str(Global.player_unlucky_stat)
-	
 	if hit_input_locked:
 		return
 		

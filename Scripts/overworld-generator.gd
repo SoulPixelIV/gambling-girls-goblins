@@ -1,16 +1,19 @@
 extends Node3D
 
 @onready var game_manager = get_parent().get_parent().get_parent().get_node("Game_Manager")
+@onready var dealer_manager = $"../../../Dealer"
 @onready var tile_parent = $Tiles
-
 @export var tile_scene: PackedScene
 @export var event_tile_scene: PackedScene
 @export var combat_tile_scene: PackedScene
 @export var danger_tile_scene: PackedScene
 @export var exit_tile_scene: PackedScene
 @export var heal_tile_scene: PackedScene
-
 @export var player_scene: PackedScene
+@onready var affection_label: Label = $"../../../User_Interface/Dealer_Interface/Affection_Label"
+@onready var mood_label: Label = $"../../../User_Interface/Dealer_Interface/Mood_Label"
+@onready var enemy_instance = preload("res://Prefabs/Overworld_Dungeon/enemy.tscn")
+@onready var bonus_text = preload("res://Prefabs/bonus_text.tscn")
 
 @export var grid_width = 16 #16
 @export var grid_height = 8 #8
@@ -35,6 +38,7 @@ var room_paths: Array[String] = [
 	"res://Rooms/room_test4.txt",
 	"res://Rooms/room_test5.txt"
 ]
+var nodes_decay_count = 0
 
 func _ready():
 	generate_dungeon()
@@ -285,7 +289,8 @@ func spawn_tiles():
 		if event_positions.has(pos):
 			scene = event_tile_scene
 		if combat_positions.has(pos):
-			scene = combat_tile_scene
+			scene = tile_scene
+			spawn_enemy()
 		if danger_positions.has(pos):
 			scene = danger_tile_scene
 		if exit_positions.has(pos):
@@ -318,6 +323,18 @@ func spawn_player():
 		player_grid_position.y * spacing
 	)
 	
+func spawn_enemy():
+	var enemy_grid_position = occupied_positions.pick_random()
+
+	var enemy_inst = enemy_instance.instantiate()
+	tile_parent.add_child(enemy_inst)
+
+	enemy_inst.position = Vector3(
+		enemy_grid_position.x * spacing,
+		0.8,
+		enemy_grid_position.y * spacing
+	)	
+
 func move_player(target_position: Vector2i):
 	if target_position == player_grid_position:
 		return
@@ -328,6 +345,11 @@ func move_player(target_position: Vector2i):
 		0.8,
 		target_position.y * spacing
 	)
+	
+	nodes_decay_count += 1
+	if nodes_decay_count >= 5:
+		decrease_dealer_stats()
+		nodes_decay_count = 0
 	
 	################ EVENT TILE ##################
 	if event_positions.has(player_grid_position):
@@ -438,3 +460,26 @@ func is_valid_move(target_position: Vector2i) -> bool:
 		return false
 
 	return true
+
+func decrease_dealer_stats():
+	dealer_manager.mood = max(dealer_manager.mood - 1, 0)
+	dealer_manager.affection = max(dealer_manager.affection - 1, 0)
+	
+	var bonus_text_popup = bonus_text.instantiate()
+	var bonus_text_popup2 = bonus_text.instantiate()
+	bonus_text_popup.mutation = 999
+	bonus_text_popup.rarity = 999
+	bonus_text_popup2.mutation = 999
+	bonus_text_popup2.rarity = 999
+	
+	affection_label.add_child(bonus_text_popup)
+	mood_label.add_child(bonus_text_popup2)
+	
+	bonus_text_popup.position = Vector2(36, 110)
+	bonus_text_popup.label.text = "-1"
+	bonus_text_popup.label.add_theme_color_override("font_color", Color.INDIAN_RED)
+	bonus_text_popup2.position = Vector2(3, 110)
+	bonus_text_popup2.label.text = "-1"
+	bonus_text_popup2.label.add_theme_color_override("font_color", Color.INDIAN_RED)
+	
+	dealer_manager._update_dealer_stats()

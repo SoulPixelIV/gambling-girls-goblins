@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cq7gmgcscaspf"]
 
-[ext_resource type="Script" uid="uid://do8nxr6wu1aqw" path="res://Scripts/player_icon.gd" id="1_5wxv7"]
+[ext_resource type="Script" uid="uid://do8nxr6wu1aqw" path="res://Scripts/Overworld/player_icon.gd" id="1_5wxv7"]
 [ext_resource type="PackedScene" uid="uid://blw0w0ksh3ut2" path="res://Models/Player_Icon/player_icon.glb" id="1_y6xdh"]
 
 [node name="Player" type="Node3D" unique_id=1302286792]

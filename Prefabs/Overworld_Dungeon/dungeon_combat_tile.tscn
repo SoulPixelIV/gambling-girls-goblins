@@ -2,23 +2,19 @@
 
 [ext_resource type="Script" uid="uid://dkfn4pux5bgwx" path="res://Scripts/dungeon_tile.gd" id="1_0vvtm"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_0uj4g"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvcaq"]
-albedo_color = Color(0.6039216, 0.043137256, 0, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_0vvtm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ix5tr"]
 
 [node name="Dungeon_Combat_Tile" type="Node3D" unique_id=1148048243]
 script = ExtResource("1_0vvtm")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1866786620]
-transform = Transform3D(3, 0, 0, 0, 0.5, 0, 0, 0, 3, 0, 0, 0)
-mesh = SubResource("BoxMesh_0uj4g")
-surface_material_override/0 = SubResource("StandardMaterial3D_tvcaq")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=194541243]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2015295556]
 transform = Transform3D(3, 0, 0, 0, 0.5, 0, 0, 0, 3, 0, 0, 0)
 shape = SubResource("BoxShape3D_0vvtm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1740589037]
+transform = Transform3D(3, 0, 0, 0, 0.5, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("BoxMesh_ix5tr")
